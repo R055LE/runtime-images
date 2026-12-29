@@ -21,9 +21,15 @@ dependency automation is Dependabot only. GitHub Action and Docker references
 stay pinned by digest or full commit SHA.
 
 Work in one branch and one worktree under `.claude/worktrees/<slug>`, land one
-pull request, then prune the worktree. Install
-`scripts/pre-commit-worktree-guard` in the repository hook directory after a
-fresh clone.
+pull request, then prune the worktree.
+
+Install the guard at the root of a fresh canonical clone only if Git uses
+the default hooks directory (`core.hooksPath` is unset). `cp -n` skips an
+existing hook. If you already manage hooks, add the guard to that setup.
+
+```bash
+cp -n scripts/pre-commit-worktree-guard .git/hooks/pre-commit
+```
 
 ## Invariants
 
